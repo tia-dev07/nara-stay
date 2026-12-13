@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="NARA STAY - hotel butik fiktif dengan reservasi kamar online. Your Comfort, Our Priority.">
+  <title>NARA STAY | Your Comfort, Our Priority</title>
+
+  <!-- Font: Cormorant Garamond (judul) dan Jost (isi) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <!-- Ikon: Bootstrap Icons -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+  <!-- CSS eksternal -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <a class="skip-link" href="#konten-utama">Lewati ke konten utama</a>
+
+  <!-- ================= 1. HEADER / NAVBAR ================= -->
+  <header id="navbar" class="site-header">
+    <div class="container nav-wrap">
+      <a href="#beranda" class="logo">NARA STAY</a>
+
+      <button id="menuToggle" class="menu-toggle" type="button"
+              aria-label="Buka menu navigasi" aria-expanded="false" aria-controls="navMenu">
+        <i class="bi bi-list"></i>
+      </button>
+
+      <nav id="navMenu" class="nav-menu" aria-label="Navigasi utama">
+        <ul class="nav-list">
+          <li><a class="nav-link" href="#beranda">Beranda</a></li>
+          <li><a class="nav-link" href="#tentang">Tentang Kami</a></li>
+          <li><a class="nav-link" href="#kamar">Kamar</a></li>
+          <li><a class="nav-link" href="#fasilitas">Fasilitas</a></li>
+          <li><a class="nav-link" href="#reservasi">Reservasi</a></li>
+          <li><a class="nav-link" href="#kontak">Kontak</a></li>
+        </ul>
+        <a href="#reservasi" class="btn btn-gold nav-cta">Pesan Sekarang</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="konten-utama">
+
+    <!-- ================= 2. HERO ================= -->
+    <section id="beranda" class="hero">
+      <img class="hero-img" src="gambar/about.jpeg" alt="Lobi NARA STAY dengan pencahayaan hangat"
+           onerror="this.style.display='none'">
+      <div class="hero-overlay"></div>
+
+      <div class="container hero-content">
+        <h1>Experience Comfort Beyond Expectations</h1>
+        <p>Temukan pengalaman menginap yang nyaman, elegan, dan berkesan bersama NARA STAY.</p>
+        <div class="hero-actions">
+          <a href="#kamar" class="btn btn-gold">Jelajahi Kamar</a>
+          <a href="#reservasi" class="btn btn-outline-light">Pesan Sekarang</a>
+        </div>
+
+        <!-- Pencarian sederhana: hasilnya mengisi form reservasi -->
+        <form id="searchForm" class="search-box" novalidate>
+          <div class="search-field">
+            <label for="heroCheckin">Check-in</label>
+            <input type="date" id="heroCheckin" name="heroCheckin">
+          </div>
+          <div class="search-field">
+            <label for="heroCheckout">Check-out</label>
+            <input type="date" id="heroCheckout" name="heroCheckout">
+          </div>
+          <div class="search-field">
+            <label for="heroGuests">Jumlah tamu</label>
+            <input type="number" id="heroGuests" name="heroGuests" min="1" max="10" value="2">
+          </div>
+          <button type="submit" class="btn btn-gold search-btn">Cek Ketersediaan</button>
+          <p id="heroError" class="search-error" role="alert"></p>
+        </form>
+      </div>
+    </section>
+
+    <!-- ================= 3. ABOUT ================= -->
+    <section id="tentang" class="section section-cream">
+      <div class="container about-grid">
+        <div class="about-text">
+          <h2>Welcome to NARA STAY</h2>
+          <p>NARA STAY adalah hotel butik yang dirancang untuk tamu yang menginginkan ketenangan tanpa melepaskan kenyamanan. Setiap sudutnya ditata hangat, dengan perpaduan warna cokelat, krem, dan sentuhan emas yang menenangkan.</p>
+          <p>Tim kami siap membantu selama 24 jam, mulai dari proses check-in yang singkat, sarapan yang disiapkan segar setiap pagi, hingga permintaan kecil yang membuat malam Anda lebih nyaman.</p>
+
+          <div class="about-stats">
+            <article class="stat">
+              <strong>3</strong>
+              <span>Tipe kamar</span>
+            </article>
+            <article class="stat">
+              <strong>24 Jam</strong>
+              <span>Layanan tamu</span>
+            </article>
+            <article class="stat">
+              <strong>6</strong>
+              <span>Fasilitas utama</span>
+            </article>
+          </div>
+        </div>
+
+        <figure class="about-figure">
+          <img src="gambar/hero.jpeg" alt="Interior lounge NARA STAY dengan sofa dan lampu hangat"
+               onerror="this.style.display='none'">
+        </figure>
+      </div>
+    </section>
+
+    <!-- ================= 4. ROOMS (data dari rooms.json via AJAX) ================= -->
+    <section id="kamar" class="section">
+      <div class="container">
+        <div class="section-head">
+          <h2>Discover Our Rooms</h2>
+          <p>Pilih kamar yang sesuai dengan kebutuhan Anda.</p>
+        </div>
+
+        <p id="roomStatus" class="status-message" role="status">Memuat data kamar...</p>
+        <button id="retryRooms" type="button" class="btn btn-outline" hidden>Coba Muat Ulang</button>
+
+        <!-- Ringkasan hasil pencarian ketersediaan (diisi oleh script.js) -->
+        <div id="availabilityInfo" class="availability-info" role="status" hidden>
+          <p id="availabilityText"></p>
+          <button id="resetAvailability" type="button" class="btn btn-outline btn-sm">Hapus Pencarian</button>
+        </div>
+
+        <!-- Kartu kamar dibuat oleh JavaScript/jQuery setelah AJAX berhasil -->
+        <div id="roomList" class="room-grid"></div>
+      </div>
+    </section>
+
+    <!-- ================= 5. FACILITIES ================= -->
+    <section id="fasilitas" class="section section-cream">
+      <div class="container">
+        <div class="section-head">
+          <h2>Our Facilities</h2>
+          <p>Fasilitas yang kami siapkan agar masa menginap Anda berjalan lancar.</p>
+        </div>
+
+        <div class="facility-grid">
+          <article class="facility-card">
+            <i class="bi bi-wifi"></i>
+            <h3>Free Wi-Fi</h3>
+            <p>Internet cepat di seluruh kamar dan area umum.</p>
+          </article>
+          <article class="facility-card">
+            <i class="bi bi-cup-hot"></i>
+            <h3>Restaurant</h3>
+            <p>Hidangan lokal dan internasional, dari sarapan hingga makan malam.</p>
+          </article>
+          <article class="facility-card">
+            <i class="bi bi-water"></i>
+            <h3>Swimming Pool</h3>
+            <p>Kolam renang outdoor untuk bersantai di sore hari.</p>
+          </article>
+          <article class="facility-card">
+            <i class="bi bi-clock-history"></i>
+            <h3>24 Hours Service</h3>
+            <p>Resepsionis siap membantu kapan pun Anda butuhkan.</p>
+          </article>
+          <article class="facility-card">
+            <i class="bi bi-p-square"></i>
+            <h3>Parking Area</h3>
+            <p>Area parkir luas dan aman untuk mobil dan motor.</p>
+          </article>
+          <article class="facility-card">
+            <i class="bi bi-bell"></i>
+            <h3>Room Service</h3>
+            <p>Pesan makanan dan kebutuhan kamar langsung dari tempat Anda.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 6. RESERVATION ================= -->
+    <section id="reservasi" class="section">
+      <div class="container">
+        <div class="section-head">
+          <h2>Make Your Reservation</h2>
+          <p>Isi data tamu dengan lengkap. Kolom bertanda <span class="required">*</span> wajib diisi.</p>
+        </div>
+
+        <div class="reservation-layout">
+          <form id="reservationForm" class="reservation-form" novalidate>
+            <div class="form-group full">
+              <label for="fullName">Nama lengkap <span class="required">*</span></label>
+              <input type="text" id="fullName" name="fullName" placeholder="Nama" autocomplete="name">
+              <span class="error-msg" id="errFullName"></span>
+            </div>
+
+            <div class="form-group">
+              <label for="email">Email <span class="required">*</span></label>
+              <input type="email" id="email" name="email" placeholder="nama@email.com" autocomplete="email">
+              <span class="error-msg" id="errEmail"></span>
+            </div>
+
+            <div class="form-group">
+              <label for="phone">Nomor telepon <span class="required">*</span></label>
+              <input type="tel" id="phone" name="phone" placeholder="08xxxxxxxxxx" autocomplete="tel">
+              <span class="error-msg" id="errPhone"></span>
+            </div>
+
+            <div class="form-group full">
+              <label for="roomType">Tipe kamar <span class="required">*</span></label>
+              <select id="roomType" name="roomType">
+                <option value="">Memuat tipe kamar...</option>
+              </select>
+              <span class="error-msg" id="errRoomType"></span>
+            </div>
+
+            <div class="form-group">
+              <label for="checkin">Tanggal check-in <span class="required">*</span></label>
+              <input type="date" id="checkin" name="checkin">
+              <span class="error-msg" id="errCheckin"></span>
+            </div>
+
+            <div class="form-group">
+              <label for="checkout">Tanggal check-out <span class="required">*</span></label>
+              <input type="date" id="checkout" name="checkout">
+              <span class="error-msg" id="errCheckout"></span>
+            </div>
+
+            <div class="form-group full">
+              <label for="guests">Jumlah tamu <span class="required">*</span></label>
+              <input type="number" id="guests" name="guests" min="1" max="10" value="1">
+              <span class="error-msg" id="errGuests"></span>
+            </div>
+
+            <div class="form-group full">
+              <label for="notes">Catatan tambahan</label>
+              <textarea id="notes" name="notes" rows="3" maxlength="150" placeholder="Contoh: kamar lantai bawah, tambahan bantal"></textarea>
+              <small class="char-count"><span id="notesCount">0</span>/150 karakter</small>
+            </div>
+
+            <div class="form-actions full">
+              <button type="submit" class="btn btn-gold">Simpan Reservasi</button>
+              <button type="reset" id="btnReset" class="btn btn-outline">Reset Form</button>
+            </div>
+          </form>
+
+          <!-- Ringkasan biaya otomatis -->
+          <aside class="summary-card" aria-live="polite">
+            <h3>Ringkasan Biaya</h3>
+            <dl class="summary-list">
+              <div><dt>Tipe kamar</dt><dd id="sumRoom">-</dd></div>
+              <div><dt>Harga per malam</dt><dd id="sumPrice">-</dd></div>
+              <div><dt>Lama menginap</dt><dd id="sumNights">-</dd></div>
+              <div class="summary-total"><dt>Total biaya</dt><dd id="sumTotal">Rp0</dd></div>
+            </dl>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 7. RESERVATION DATA ================= -->
+    <section id="data-reservasi" class="section section-cream">
+      <div class="container">
+        <div class="section-head">
+          <h2>Reservation Management</h2>
+        </div>
+
+        <p id="reservationSummary" class="status-message" role="status"></p>
+
+        <div class="table-wrap">
+          <table id="reservationTable">
+            <caption class="sr-only">Tabel data reservasi</caption>
+            <thead>
+              <tr>
+                <th scope="col">No</th>
+                <th scope="col">Nama Tamu</th>
+                <th scope="col">Tipe Kamar</th>
+                <th scope="col">Check-in</th>
+                <th scope="col">Check-out</th>
+                <th scope="col">Jumlah Malam</th>
+                <th scope="col">Total Harga</th>
+                <th scope="col">Aksi</th>
+              </tr>
+            </thead>
+            <tbody id="reservationBody"></tbody>
+          </table>
+        </div>
+
+        <p id="emptyMessage" class="empty-message">Belum ada reservasi. Isi formulir reservasi untuk menambahkan data pertama.</p>
+      </div>
+    </section>
+
+    <!-- ================= 8. CONTACT ================= -->
+    <section id="kontak" class="section">
+      <div class="container">
+        <div class="section-head">
+          <h2>Contact Us</h2>
+          <p>Informasi kontak simulasi NARA STAY.</p>
+        </div>
+
+        <div class="contact-grid">
+          <article class="contact-card">
+            <i class="bi bi-building"></i>
+            <h3>Nama Hotel</h3>
+            <p>NARA STAY Boutique Hotel</p>
+          </article>
+          <article class="contact-card">
+            <i class="bi bi-geo-alt"></i>
+            <h3>Alamat</h3>
+            <p>Jl. Kenangan Indah No. 17, Serang, Banten 42111</p>
+          </article>
+          <article class="contact-card">
+            <i class="bi bi-telephone"></i>
+            <h3>Telepon dan Email</h3>
+            <p>(0819) 9882-9600<br>reservasi@narastay.com</p>
+          </article>
+          <article class="contact-card">
+            <i class="bi bi-clock"></i>
+            <h3>Jam Pelayanan</h3>
+            <p>Resepsionis 24 jam<br>Check-in 14.00, check-out 12.00</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ================= 9. FOOTER ================= -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <a href="#beranda" class="logo">NARA STAY</a>
+        <p>Nikmati pengalaman menginap yang nyaman dan berkesan dengan suasana elegan, pelayanan terbaik,
+           serta fasilitas yang dirancang untuk kenyamanan Anda.
+           Your Comfort, Our Priority.</p>
+      </div>
+
+      <nav aria-label="Navigasi footer">
+        <h3>Navigasi</h3>
+        <ul>
+          <li><a href="#beranda">Beranda</a></li>
+          <li><a href="#tentang">Tentang Kami</a></li>
+          <li><a href="#kamar">Kamar</a></li>
+          <li><a href="#fasilitas">Fasilitas</a></li>
+          <li><a href="#reservasi">Reservasi</a></li>
+          <li><a href="#kontak">Kontak</a></li>
+        </ul>
+      </nav>
+
+      <div>
+        <h3>Kontak</h3>
+        <address>
+          Jl. Kenangan Indah No. 17, Serang, Banten 42111<br>
+          (0819) 9882-9600<br>
+          reservasi@narastay.com
+        </address>
+      </div>
+    </div>
+    <p class="copyright">&copy; <span id="year">2026</span> Tugas UAS Pemrograman Tia Marcelina. </p>
+  </footer>
+
+  <!-- ================= MODAL DETAIL KAMAR (diisi oleh jQuery) ================= -->
+  <div id="roomModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" hidden>
+    <div class="modal-box">
+      <button id="closeModal" class="modal-close" type="button" aria-label="Tutup detail kamar">
+        <i class="bi bi-x-lg"></i>
+      </button>
+      <img id="modalImage" class="modal-image" src="" alt="" onerror="this.style.display='none'">
+      <div class="modal-body">
+        <h3 id="modalTitle"></h3>
+        <p id="modalDesc"></p>
+        <p class="modal-price" id="modalPrice"></p>
+        <ul id="modalFacilities" class="facility-list"></ul>
+        <button id="modalBook" type="button" class="btn btn-gold">Pesan Kamar Ini</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Notifikasi (toast) -->
+  <div id="toastContainer" class="toast-container" aria-live="polite"></div>
+
+  <!-- jQuery 3.7.1 (CDN) harus dimuat SEBELUM script.js -->
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script src="js/script.js"></script>
+</body>
+</html>
