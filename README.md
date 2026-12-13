@@ -192,11 +192,14 @@ Nilainya berupa array JSON. Setiap reservasi menyimpan `id`, `nama`, `email`, `t
 - Manajemen reservasi: [gambar/screenshot-reservasi.jpeg]
 - Tampilan smartphone: [gambar/screenshot-hp.jpeg]
 
+## Link Repository GitHub
+
+[Repository NARA STAY](https://github.com/tia-dev07/nara-stay)
+
 ## Link Website (GitHub Pages)
 
-Website dapat diakses di: **[ISI LINK GITHUB PAGES]**
+[Website NARA STAY](https://tia-dev07.github.io/nara-stay/)
 
-Contoh format: `https://[username].github.io/[nama-repository]/`
 
 <details>
 <summary>Cara mengaktifkan GitHub Pages</summary>
